@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>28 March - My Birthday Story</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+color:white;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffb199);
+overflow-x:hidden;
+}
+
+.container{
+padding:40px;
+}
+
+.infinity{
+font-size:70px;
+margin-bottom:10px;
+}
+
+#imageBox img{
+width:320px;
+height:320px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 0 25px rgba(0,0,0,0.4);
+animation:fade 1s;
+}
+
+#story{
+margin-top:20px;
+font-size:20px;
+background:rgba(0,0,0,0.4);
+padding:20px;
+border-radius:15px;
+width:60%;
+margin:auto;
+animation:fade 1s;
+}
+
+button{
+margin-top:25px;
+padding:12px 28px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#e63950;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="infinity">∞ 💖 ∞</div>
+
+<h1>28 March – My Birthday</h1>
+
+<div id="imageBox">
+<img id="img" src="photo1.jpg">
+</div>
+
+<div id="story">
+It is 28 March today.
+</div>
+
+<button onclick="next()">Next Memory</button>
+
+</div>
+
+<script>
+
+let stories=[
+
+"It is 28 March today.",
+"I woke up slowly and checked the calendar.",
+"Then I realized… today is my birthday.",
+"The morning felt quiet but peaceful.",
+"I made tea and looked outside the window.",
+"Memories started returning to my mind.",
+"All the happy moments I lived.",
+"And the struggles that made me stronger.",
+"I opened my gallery and started seeing old photos.",
+"Each picture held a story.",
+"Some made me laugh loudly.",
+"Some made me emotional.",
+"But every memory felt special.",
+"I remembered people who stayed with me.",
+"And those who changed my life.",
+"Life has been a beautiful journey.",
+"With ups and downs.",
+"But every step shaped me.",
+"Today I feel grateful.",
+"For life.",
+"For memories.",
+"For love.",
+"Because love makes life meaningful.",
+"Even on hard days.",
+"Birthdays are not just about age.",
+"They are about growth.",
+"About lessons.",
+"About strength.",
+"And about hope.",
+"I smiled quietly.",
+"My story is still going.",
+"And today is another beautiful chapter.",
+"Happy Birthday to me.",
+"And to the love that continues forever. ∞"
+
+];
+
+let images=[
+"photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg",
+"photo6.jpg","photo7.jpg","photo8.jpg","photo9.jpg","photo10.jpg",
+"photo11.jpg","photo12.jpg","photo13.jpg","photo14.jpg","photo15.jpg",
+"photo16.jpg","photo17.jpg","photo18.jpg","photo19.jpg","photo20.jpg",
+"photo21.jpg","photo22.jpg","photo23.jpg","photo24.jpg","photo25.jpg",
+"photo26.jpg","photo27.jpg","photo28.jpg","photo29.jpg","photo30.jpg",
+"photo31.jpg","photo32.jpg","photo33.jpg","photo34.jpg","photo35.jpg"
+];
+
+let index=0;
+
+function next(){
+
+index++;
+
+if(index < stories.length){
+
+document.getElementById("story").innerHTML = stories[index];
+document.getElementById("img").src = images[index];
+
+}
+
+}
+
+/* floating hearts */
+
+setInterval(function(){
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"%";
+heart.style.fontSize=(20+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+},500);
+
+</script>
+
+</body>
+</html>
